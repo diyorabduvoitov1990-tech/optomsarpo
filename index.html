@@ -3,516 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Laura Grand — Onlayn Katalog</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: #faf7f2;
-            color: #2c2623;
-            line-height: 1.4;
-        }
-
-        /* Header */
-        .header {
-            background-color: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(8px);
-            border-bottom: 1px solid #e7dfd5;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-        }
-
-        .header-top {
-            text-align: center;
-            padding: 14px 12px 8px;
-        }
-
-        .brand {
-            font-family: Georgia, serif;
-            font-size: 1.45rem;
-            letter-spacing: 2px;
-            color: #5c4033;
-            text-transform: uppercase;
-        }
-
-        .subtitle {
-            font-size: 0.78rem;
-            color: #8c7a6b;
-            margin-top: 2px;
-        }
-
-        /* Telefonda suriladigan menyu */
-        .menu-nav {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding: 6px 12px 12px;
-            scrollbar-width: none;
-            justify-content: flex-start;
-        }
-
-        .menu-nav::-webkit-scrollbar {
-            display: none;
-        }
-
-        .menu-nav a {
-            flex: 0 0 auto;
-            text-decoration: none;
-            color: #5c4033;
-            background-color: #f3ece2;
-            padding: 7px 15px;
-            border-radius: 20px;
-            font-size: 0.84rem;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .menu-nav a:active {
-            background-color: #5c4033;
-            color: #ffffff;
-        }
-
-        /* Asosiy konteyner */
-        .container {
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 0 12px;
-        }
-
-        .menu-section {
-            padding: 28px 0 6px;
-            scroll-margin-top: 118px;
-        }
-
-        .section-title {
-            font-family: Georgia, serif;
-            font-size: 1.35rem;
-            color: #5c4033;
-            text-align: center;
-            margin-bottom: 18px;
-        }
-
-        .section-title::after {
-            content: "";
-            display: block;
-            width: 46px;
-            height: 2.5px;
-            background-color: #c8a98a;
-            margin: 7px auto 0;
-            border-radius: 2px;
-        }
-
-        /* Setka (Grid) */
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-
-        .card {
-            background-color: #ffffff;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-            cursor: pointer;
-            transition: transform 0.15s ease;
-        }
-
-        .card:active {
-            transform: scale(0.97);
-        }
-
-        .img-box {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            overflow: hidden;
-            background-color: #efe9e0;
-        }
-
-        .img-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .card-body {
-            padding: 9px 8px 11px;
-            text-align: center;
-        }
-
-        .card-body h3 {
-            font-size: 0.88rem;
-            color: #2c2623;
-            margin-bottom: 2px;
-            font-weight: 600;
-        }
-
-        .card-body p {
-            font-size: 0.74rem;
-            color: #7a6d62;
-        }
-
-        /* Footer */
-        .footer {
-            background-color: #5c4033;
-            color: #f3ece2;
-            text-align: center;
-            padding: 24px 16px;
-            margin-top: 38px;
-            font-size: 0.85rem;
-        }
-
-        .footer-brand {
-            font-family: Georgia, serif;
-            font-size: 1.2rem;
-            letter-spacing: 1.5px;
-            margin-bottom: 4px;
-            text-transform: uppercase;
-        }
-
-        /* Lightbox (Rasmni kattalashtirib ochadigan oyna) */
-        .lightbox {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(15, 12, 10, 0.94);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            padding: 16px;
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: none;
-            background-color: rgba(255, 255, 255, 0.22);
-            color: #ffffff;
-            font-size: 28px;
-            line-height: 1;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .lightbox-content {
-            max-width: 520px;
-            width: 100%;
-            text-align: center;
-        }
-
-        .lightbox-content img {
-            width: 100%;
-            max-height: 75vh;
-            object-fit: contain;
-            border-radius: 10px;
-            background-color: #1f1b18;
-        }
-
-        .lightbox-info {
-            margin-top: 12px;
-            color: #ffffff;
-        }
-
-        .lightbox-info h3 {
-            font-size: 1.15rem;
-            font-weight: 600;
-        }
-
-        .lightbox-info p {
-            font-size: 0.9rem;
-            color: #d6ccc2;
-            margin-top: 3px;
-        }
-
-        /* Kompyuter uchun */
-        @media (min-width: 700px) {
-            .menu-nav {
-                justify-content: center;
-            }
-
-            .menu-grid {
-                grid-template-columns: repeat(4, 1fr);
-                gap: 18px;
-            }
-
-            .card-body {
-                padding: 12px;
-            }
-
-            .card-body h3 {
-                font-size: 0.96rem;
-            }
-
-            .card-body p {
-                font-size: 0.82rem;
-            }
-        }
-    </style>
+    <title>Optom Sarpo — Onlayn Katalog</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header class="header">
         <div class="header-top">
-            <h1 class="brand">Laura Grand</h1>
-            <p class="subtitle">Choyshablar • Dasturxonlar • Sochiqlar</p>
+            <h1 class="brand">Optom Sarpo</h1>
+            <p class="subtitle">Choyshablar • Dasturxonlar • Sochiqlar • Yostiq &amp; Pled</p>
         </div>
         <nav class="menu-nav">
-            <a href="#choyshablar">Choyshablar</a>
-            <a href="#dasturxonlar">Dasturxonlar</a>
-            <a href="#sochiqlar">Sochiqlar</a>
-            <a href="#yostiqlar">Yostiq &amp; Pled</a>
+            <a href="#choyshablar">Choyshablar (25)</a>
+            <a href="#dasturxonlar">Dasturxonlar (25)</a>
+            <a href="#sochiqlar">Sochiqlar (25)</a>
+            <a href="#yostiqlar">Yostiq &amp; Pled (25)</a>
         </nav>
     </header>
 
     <main class="container">
-
-        <!-- 1-BO'LIM: CHOYSHABLAR -->
         <section id="choyshablar" class="menu-section">
             <h2 class="section-title">Choyshablar</h2>
-            <div class="menu-grid">
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/bed1/800/800" alt="Satin Klassik Oq" loading="lazy"></div>
-                    <div class="card-body"><h3>Satin Klassik (Oq)</h3><p>2 kishilik • 100% paxta</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/bed2/800/800" alt="Satin Klassik Yig'ilgan" loading="lazy"></div>
-                    <div class="card-body"><h3>Satin Klassik (Yig'ilgan)</h3><p>Sovg'abop qadoq</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/bed3/800/800" alt="Byaz Gulli" loading="lazy"></div>
-                    <div class="card-body"><h3>Byaz Gulli</h3><p>2 kishilik • Kundalik</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/bed4/800/800" alt="Ranfors Pastel" loading="lazy"></div>
-                    <div class="card-body"><h3>Ranfors Pastel</h3><p>1.5 / 2 kishilik • Yumshoq</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/bed5/800/800" alt="Jakard Lyuks Krem" loading="lazy"></div>
-                    <div class="card-body"><h3>Jakard Lyuks (Krem)</h3><p>To'y va mehmonxona</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/bed6/800/800" alt="Bolalar To'plami" loading="lazy"></div>
-                    <div class="card-body"><h3>Bolalar To'plami</h3><p>1.5 kishilik • Hipoallergen</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/bed7/800/800" alt="Stripe Satin Oq" loading="lazy"></div>
-                    <div class="card-body"><h3>Stripe Satin</h3><p>Chiziqli • Zamonaviy</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/bed8/800/800" alt="Poplin Bej" loading="lazy"></div>
-                    <div class="card-body"><h3>Poplin Bej</h3><p>2 kishilik • Sifatli mato</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/bed9/800/800" alt="Satin Kulrang" loading="lazy"></div>
-                    <div class="card-body"><h3>Satin Kulrang</h3><p>Evro o'lcham • Minimal</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/bed10/800/800" alt="Gulli Ranfors" loading="lazy"></div>
-                    <div class="card-body"><h3>Gulli Ranfors (Yig'ilgan)</h3><p>Turkiya matosi</p></div>
-                </div>
-            </div>
+            <div class="menu-grid" id="grid-choyshablar"></div>
         </section>
 
-        <!-- 2-BO'LIM: DASTURXONLAR -->
         <section id="dasturxonlar" class="menu-section">
             <h2 class="section-title">Dasturxonlar</h2>
-            <div class="menu-grid">
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/table1/800/800" alt="Bayramona Jakard" loading="lazy"></div>
-                    <div class="card-body"><h3>Bayramona Jakard</h3><p>12 kishilik • Yoyilgan</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/table2/800/800" alt="Bayramona Yig'ilgan" loading="lazy"></div>
-                    <div class="card-body"><h3>Bayramona (Yig'ilgan)</h3><p>Salfetkalar bilan</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/table3/800/800" alt="Suv o'tkazmaydigan" loading="lazy"></div>
-                    <div class="card-body"><h3>Suv o'tkazmaydigan</h3><p>6–8 kishilik • Kundalik</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/table4/800/800" alt="Krujevali Bej" loading="lazy"></div>
-                    <div class="card-body"><h3>Krujevali Bej</h3><p>To'rtburchak • Nafis</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/table5/800/800" alt="Dumaloq Stol Uchun" loading="lazy"></div>
-                    <div class="card-body"><h3>Dumaloq Stol Uchun</h3><p>Klassik naqsh • Qalin</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/table6/800/800" alt="Oshxona Raner" loading="lazy"></div>
-                    <div class="card-body"><h3>Oshxona Raner</h3><p>Zamonaviy minimal</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/table7/800/800" alt="Zardozli Lyuks" loading="lazy"></div>
-                    <div class="card-body"><h3>Zardozli Lyuks</h3><p>Mehmon uchun • 12 kishi</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/table8/800/800" alt="To'rli Oq Dasturxon" loading="lazy"></div>
-                    <div class="card-body"><h3>To'rli Oq Dasturxon</h3><p>8 kishilik • Sifatli</p></div>
-                </div>
-            </div>
+            <div class="menu-grid" id="grid-dasturxonlar"></div>
         </section>
 
-        <!-- 3-BO'LIM: SOCHIQLAR -->
         <section id="sochiqlar" class="menu-section">
             <h2 class="section-title">Sochiqlar</h2>
-            <div class="menu-grid">
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/towel1/800/800" alt="Turkiya Maxra Vanna" loading="lazy"></div>
-                    <div class="card-body"><h3>Turkiya Maxra (Vanna)</h3><p>70×140 sm • Qalin</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/towel2/800/800" alt="Yuz Sochiqlari" loading="lazy"></div>
-                    <div class="card-body"><h3>Yuz Sochiqlari</h3><p>50×90 sm • 3 dona</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/towel3/800/800" alt="Oshxona To'plami" loading="lazy"></div>
-                    <div class="card-body"><h3>Oshxona To'plami</h3><p>Vaflili mato • 4 rang</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/towel4/800/800" alt="Sovg'abop Quti" loading="lazy"></div>
-                    <div class="card-body"><h3>Sovg'abop Quti</h3><p>Yuz + Vanna sochig'i</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/towel5/800/800" alt="Bambuk Sochiq" loading="lazy"></div>
-                    <div class="card-body"><h3>Bambuk Sochiq</h3><p>Juda yumshoq • 70×140</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/towel6/800/800" alt="Vanna Xalati To'plami" loading="lazy"></div>
-                    <div class="card-body"><h3>Vanna Xalati To'plami</h3><p>Ayollar va erkaklar</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/towel7/800/800" alt="Vanna Gilamchasi" loading="lazy"></div>
-                    <div class="card-body"><h3>Vanna Gilamchasi</h3><p>50×70 sm • Maxra</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/towel8/800/800" alt="Bolalar Sochig'i" loading="lazy"></div>
-                    <div class="card-body"><h3>Bolalar Sochig'i</h3><p>Kapyushonli • Yumshoq</p></div>
-                </div>
-            </div>
+            <div class="menu-grid" id="grid-sochiqlar"></div>
         </section>
 
-        <!-- 4-BO'LIM: YOSTIQ & PLEDLAR -->
         <section id="yostiqlar" class="menu-section">
             <h2 class="section-title">Yostiq &amp; Pledlar</h2>
-            <div class="menu-grid">
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/pillow1/800/800" alt="Satin Yostiq Jildlari" loading="lazy"></div>
-                    <div class="card-body"><h3>Satin Yostiq Jildlari</h3><p>50×70 sm • 2 dona</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/pillow2/800/800" alt="Dekorativ Yostiqlar" loading="lazy"></div>
-                    <div class="card-body"><h3>Dekorativ Yostiqlar</h3><p>45×45 sm • Mehmonxona</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/pillow3/800/800" alt="Yumshoq Pled Kulrang" loading="lazy"></div>
-                    <div class="card-body"><h3>Yumshoq Pled (Kulrang)</h3><p>200×220 sm • Issiq</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/pillow4/800/800" alt="Pokrival To'plami" loading="lazy"></div>
-                    <div class="card-body"><h3>Pokrival To'plami</h3><p>240×260 sm • 2 jild</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/pillow5/800/800" alt="Ortopedik Yostiq" loading="lazy"></div>
-                    <div class="card-body"><h3>Ortopedik Yostiq</h3><p>50×70 sm • Qulay</p></div>
-                </div>
-                <div class="card">
-                    <div class="img-box"><img src="https://picsum.photos/seed/pillow6/800/800" alt="Yozgi Adyol Pique" loading="lazy"></div>
-                    <div class="card-body"><h3>Yozgi Adyol (Pique)</h3><p>200×220 sm • Yengil</p></div>
-                </div>
-            </div>
+            <div class="menu-grid" id="grid-yostiqlar"></div>
         </section>
-
     </main>
 
     <footer class="footer">
-        <p class="footer-brand">Laura Grand</p>
+        <p class="footer-brand">Optom Sarpo</p>
         <p>Andijon sh., Yangi Bozor</p>
-        <p>Tel: +998 93 713 77 73 • @lauragrand_andijan</p>
+        <p>Tel: +998 93 713 77 73 • @optomsarpo_andijan</p>
     </footer>
 
-    <!-- Rasmni kattalashtirib ko'rsatadigan oyna -->
-    <div id="lightbox" class="lightbox">
+    <!-- Lightbox (Galereyali oyna) -->
+    <div id="lightbox" class="lightbox" aria-hidden="true">
         <button id="closeBtn" class="lightbox-close" type="button" aria-label="Yopish">&times;</button>
+
         <div class="lightbox-content">
-            <img id="lightboxImg" src="" alt="">
+            <div class="lightbox-stage">
+                <button id="prevBtn" class="nav-arrow prev" type="button" aria-label="Oldingi">&#10094;</button>
+                <img id="lightboxImg" src="" alt="">
+                <button id="nextBtn" class="nav-arrow next" type="button" aria-label="Keyingi">&#10095;</button>
+            </div>
+
+            <!-- Kichik rasmlar (thumbnail) -->
+            <div id="lightboxThumbs" class="lightbox-thumbs"></div>
+
             <div class="lightbox-info">
                 <h3 id="lightboxTitle"></h3>
                 <p id="lightboxDesc"></p>
+                <span id="lightboxCounter" class="lightbox-counter">1 / 3</span>
             </div>
         </div>
     </div>
 
-    <script>
-        (function () {
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImg = document.getElementById('lightboxImg');
-            const lightboxTitle = document.getElementById('lightboxTitle');
-            const lightboxDesc = document.getElementById('lightboxDesc');
-            const closeBtn = document.getElementById('closeBtn');
-
-            function openLightbox(card) {
-                const img = card.querySelector('img');
-                const title = card.querySelector('h3');
-                const desc = card.querySelector('p');
-
-                if (!img) return;
-                lightboxImg.src = img.src;
-                lightboxImg.alt = img.alt;
-                lightboxTitle.textContent = title ? title.textContent : '';
-                lightboxDesc.textContent = desc ? desc.textContent : '';
-
-                lightbox.style.display = 'flex';
-                document.body.style.overflow = 'hidden';
-            }
-
-            function closeLightbox() {
-                lightbox.style.display = 'none';
-                document.body.style.overflow = '';
-            }
-
-            document.querySelectorAll('.card').forEach(function (card) {
-                card.addEventListener('click', function () {
-                    openLightbox(card);
-                });
-            });
-
-            closeBtn.addEventListener('click', closeLightbox);
-
-            lightbox.addEventListener('click', function (e) {
-                if (e.target === lightbox) {
-                    closeLightbox();
-                }
-            });
-
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape') {
-                    closeLightbox();
-                }
-            });
-        })();
-    </script>
-
+    <script src="script.js"></script>
 </body>
 </html>
