@@ -16,36 +16,35 @@ function createGalleryItem(seedPrefix, title, desc) {
 const catalogData = {
     choyshablar: [
         {
-    img: "rasmlar/bed1.jpg",
-    images: [
-        "rasmlar/bed1.jpg",
-        "rasmlar/bed2.jpg",
-        "rasmlar/bed3.jpg"
-    ],
-    title: "Satin Klassik (Oq)",
-    desc: "2 kishilik • 100% paxta"
-},
-
-{
-    img: "rasmlar/byaz1.jpg",
-    images: [
-        "rasmlar/byaz1.jpg",
-        "rasmlar/byaz2.jpg",
-        "rasmlar/byaz3.jpg"
-    ],
-    title: "Byaz Gulli",
-    desc: "2 kishilik • Kundalik"
-},
-{
-    img: "rasmlar/ranfors1.jpg",
-    images: [
-        "rasmlar/ranfors1.jpg",
-        "rasmlar/ranfors2.jpg",
-        "rasmlar/ranfors3.jpg"
-    ],
-    title: "Ranfors Pastel",
-    desc: "1.5 / 2 kishilik • Yumshoq"
-},
+            img: "bed1.jpg",
+            images: [
+                "bed1.jpg",
+                "bed2.jpg",
+                "bed3.jpg"
+            ],
+            title: "Satin Klassik (Oq)",
+            desc: "2 kishilik • 100% paxta"
+        },
+        {
+            img: "byaz1.jpg",
+            images: [
+                "byaz1.jpg",
+                "byaz2.jpg",
+                "byaz3.jpg"
+            ],
+            title: "Byaz Gulli",
+            desc: "2 kishilik • Kundalik"
+        },
+        {
+            img: "ranfors1.jpg",
+            images: [
+                "ranfors1.jpg",
+                "ranfors2.jpg",
+                "ranfors3.jpg"
+            ],
+            title: "Ranfors Pastel",
+            desc: "1.5 / 2 kishilik • Yumshoq"
+        },
         createGalleryItem("bed5", "Jakard Lyuks (Krem)", "To'y va mehmonxona"),
         createGalleryItem("bed6", "Bolalar To'plami", "1.5 kishilik • Hipoallergen"),
         createGalleryItem("bed7", "Stripe Satin (Oq)", "Chiziqli • Zamonaviy"),
@@ -182,7 +181,6 @@ document.addEventListener('DOMContentLoaded', () => {
         lightboxTitle.textContent = item.title;
         lightboxDesc.textContent = item.desc;
 
-        // Kichik rasmlarni (thumbnail) yasash
         lightboxThumbs.innerHTML = '';
         currentImages.forEach((src, idx) => {
             const thumb = document.createElement('img');
@@ -195,7 +193,6 @@ document.addEventListener('DOMContentLoaded', () => {
             lightboxThumbs.appendChild(thumb);
         });
 
-        // Agar bitta rasm bo'lsa, strelkalarni yashirish
         const showNav = currentImages.length > 1;
         prevBtn.style.display = showNav ? 'flex' : 'none';
         nextBtn.style.display = showNav ? 'flex' : 'none';
@@ -231,7 +228,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.target === lightbox) closeLightbox();
     });
 
-    // Klaviatura strelkalari (kompyuter uchun)
     document.addEventListener('keydown', (e) => {
         if (lightbox.style.display !== 'flex') return;
         if (e.key === 'Escape') closeLightbox();
@@ -239,7 +235,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'ArrowLeft') showPrev();
     });
 
-    // Telefonda barmoq bilan surish (Swipe)
     let touchStartX = 0;
     lightboxImg.addEventListener('touchstart', (e) => {
         touchStartX = e.changedTouches[0].screenX;
@@ -253,7 +248,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }, { passive: true });
 
-    // Barcha mahsulot kartalarini chiqarish
     Object.keys(catalogData).forEach(category => {
         const grid = document.getElementById(`grid-${category}`);
         if (!grid) return;
